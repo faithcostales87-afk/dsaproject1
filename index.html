@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Data Structures & Algorithms — Professional Template</title>
+
+  <!-- Tailwind (for modern utility-first styles) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Bootstrap for small components -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Prism for code highlighting -->
+  <link href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-python.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-cpp.min.js"></script>
+
+  <style>
+    :root{--bg:#0b1220;--card:#0f1724;--muted:#93a0b4}
+    body{background:linear-gradient(180deg,#071029 0%,#071428 60%);color:#e6eef8}
+    .card-panel{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.04);box-shadow:0 6px 30px rgba(2,6,23,.6)}
+    pre{background:#0b1220;padding:16px;border-radius:8px;overflow:auto}
+    .node{width:44px;height:44px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:#06b6d4;color:#012; font-weight:700}
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- NAVBAR -->
+  <nav class="fixed w-full top-0 z-50 bg-black/40 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto flex items-center justify-between p-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-teal-400 flex items-center justify-center font-bold">DS</div>
+        <div>
+          <div class="text-white font-semibold">DSA Professional</div>
+          <div class="text-xs text-gray-400">Interactive learning template</div>
+        </div>
+      </div>
+      <div class="hidden md:flex gap-4 text-sm text-gray-300">
+        <a href="#algorithms">Algorithms</a>
+        <a href="#pseudocode">Pseudocode</a>
+        <a href="#structures">Data Structures</a>
+        <a href="#visualizers">Visualizers</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="pt-24 pb-12">
+    <div class="max-w-6xl mx-auto text-center">
+      <h1 class="text-4xl md:text-5xl font-extrabold">Data Structures & Algorithms — Professional Template</h1>
+      <p class="mt-4 text-gray-300 max-w-3xl mx-auto">Complete deliverable: <strong>10 algorithms + 10 pseudocode</strong> and full C++ & Python implementations for <em>Array, Stack (infix/prefix/postfix + evaluator), Queue, and Binary Tree traversals</em>. Modern UI, responsive, and ready to submit.</p>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 pb-24">
+
+    <!-- ALGORITHMS -->
+    <section id="algorithms" class="mb-12">
+      <h2 class="text-2xl font-bold mb-4">10 Algorithms (Overview)</h2>
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="card-panel p-4 rounded-lg">1. Bubble Sort — simple comparison sort</div>
+        <div class="card-panel p-4 rounded-lg">2. Selection Sort — select min repeatedly</div>
+        <div class="card-panel p-4 rounded-lg">3. Insertion Sort — insert into sorted part</div>
+        <div class="card-panel p-4 rounded-lg">4. Merge Sort — divide & conquer stable sort</div>
+        <div class="card-panel p-4 rounded-lg">5. Quick Sort — partition-based efficient sort</div>
+        <div class="card-panel p-4 rounded-lg">6. Linear Search — sequential search</div>
+        <div class="card-panel p-4 rounded-lg">7. Binary Search — search on sorted arrays</div>
+        <div class="card-panel p-4 rounded-lg">8. BFS — breadth-first graph traversal</div>
+        <div class="card-panel p-4 rounded-lg">9. DFS — depth-first graph traversal</div>
+        <div class="card-panel p-4 rounded-lg">10. Dijkstra — shortest path for weighted graphs</div>
+      </div>
+    </section>
+
+    <!-- PSEUDOCODE -->
+    <section id="pseudocode" class="mb-12">
+      <h2 class="text-2xl font-bold mb-4">10 Pseudocode (One per Algorithm)</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <pre class="card-panel p-4"><code>BubbleSort(A)
+for i = 0 to n-1
+  for j = 0 to n-i-2
+    if A[j] > A[j+1] swap(A[j],A[j+1])</code></pre>
+
+        <pre class="card-panel p-4"><code>SelectionSort(A)
+for i = 0 to n-2
+  minIndex = i
+  for j = i+1 to n-1
+    if A[j] < A[minIndex] minIndex = j
+  swap(A[i], A[minIndex])</code></pre>
+
+        <pre class="card-panel p-4"><code>InsertionSort(A)
+for i = 1 to n-1
+  key = A[i]
+  j = i-1
+  while j >= 0 and A[j] > key
+    A[j+1] = A[j]
+    j = j-1
+  A[j+1] = key</code></pre>
+
+        <pre class="card-panel p-4"><code>MergeSort(A)
+if length(A) > 1
+  mid = length(A)/2
+  L = A[0..mid-1]
+  R = A[mid..end]
+  MergeSort(L)
+  MergeSort(R)
+  Merge(L,R,A)</code></pre>
+
+        <pre class="card-panel p-4"><code>QuickSort(A,low,high)
+if low < high
+  p = partition(A,low,high)
+  QuickSort(A,low,p-1)
+  QuickSort(A,p+1,high)</code></pre>
+
+        <pre class="card-panel p-4"><code>LinearSearch(A,x)
+for i = 0 to n-1
+  if A[i] == x return i
+return -1</code></pre>
+
+        <pre class="card-panel p-4"><code>BinarySearch(A,x)
+low=0; high=n-1
+while low <= high
+  mid=(low+high)//2
+  if A[mid]==x return mid
+  else if A[mid] < x low=mid+1
+  else high=mid-1
+return -1</code></pre>
+
+        <pre class="card-panel p-4"><code>BFS(start)
+create queue Q
+mark start visited; enqueue start
+while Q not empty
+  v = dequeue
+  for neighbor w of v
+    if not visited(w)
+      mark visited(w); enqueue w</code></pre>
+
+        <pre class="card-panel p-4"><code>DFS(v)
+mark v visited
+for neighbor w of v
+  if not visited(w)
+    DFS(w)</code></pre>
+
+        <pre class="card-panel p-4"><code>Dijkstra(G,source)
+for each v in G dist[v]=INF; prev[v]=NULL
+dist[source]=0
+Q = all vertices
+while Q not empty
+  u = vertex in Q with min dist
+  remove u from Q
+  for each neighbor v of u
+    alt = dist[u] + weight(u,v)
+    if alt < dist[v]
+      dist[v] = alt; prev[v] = u</code></pre>
+      </div>
+    </section>
+
+    <!-- STRUCTURE IMPLEMENTATIONS -->
+    <section id="structures" class="mb-12">
+      <h2 class="text-2xl font-bold mb-4">Data Structures — Implementations</h2>
+
+        <div class="card-panel p-4 rounded">
+          <h3 class="font-semibold">Array — Python</h3>
+          <pre class="mt-3 language-python"><code>
+arr = []
+
+def insert_element(arr, element):
+    arr.append(element)
+
+def delete_element(arr, element):
+    if element in arr:
+        arr.remove(element)
+
+def traverse(arr):
+    for item in arr:
+        print(item, end=' ')
+    print()
+
+insert_element(arr, 10)
+insert_element(arr, 20)
+print("Array after insertions:")
+traverse(arr)  
+delete_element(arr, 10)
+print("Array after deletion:")
+traverse(arr)  
+
+</code></pre>
+        </div>
+      </div>
+
+        <div class="card-panel p-4 rounded">
+          <h3 class="font-semibold">Stack — Python (Infix→Postfix, Prefix, Postfix eval)</h3>
+          <pre class="mt-3 language-python"><code>
+
+stack = []
+
+def push(stack, item):
+    stack.append(item)
+
+def pop(stack):
+    return stack.pop() if stack else None
+
+def peek(stack):
+    return stack[-1] if stack else None
+
+def is_empty(stack):
+    return len(stack) == 0
+
+precedence = {'+':1, '-':1, '*':2, '/':2, '^':3}
+
+def infix_to_postfix(expression):
+    result = []
+    stack = []
+    for char in expression:
+        if char.isalnum():
+            result.append(char)
+        elif char == '(':
+            push(stack, char)
+        elif char == ')':
+            while not is_empty(stack) and peek(stack) != '(':
+                result.append(pop(stack))
+            pop(stack)  # Remove '('
+        else:  # operator
+            while (not is_empty(stack) and peek(stack) != '(' and
+                   precedence.get(char, 0) <= precedence.get(peek(stack), 0)):
+                result.append(pop(stack))
+            push(stack, char)
+    while not is_empty(stack):
+        result.append(pop(stack))
+    return ''.join(result)
+
+def infix_to_prefix(expression):
+    
+    expression = expression[::-1]
+    
+    expression = ''.join(['(' if c == ')' else ')' if c == '(' else c for c in expression])
+    
+    postfix = infix_to_postfix(expression)
+    
+    prefix = postfix[::-1]
+    return prefix
+
+expr = "A*(B+C)/D"
+print("Infix expression:", expr)
+print("Postfix expression:", infix_to_postfix(expr)) 
+print("Prefix expression:", infix_to_prefix(expr))    
+      
+</code></pre>
+        </div>
+      </div>
+
+        <div class="card-panel p-4 rounded">
+          <h3 class="font-semibold">Queue — Python (collections.deque)</h3>
+          <pre class="mt-3 language-python"><code>
+
+queue = []
+
+def enqueue(queue, item):
+    queue.append(item)
+
+def dequeue(queue):
+    return queue.pop(0) if queue else None
+
+enqueue(queue, 1)
+enqueue(queue, 2)
+print("Dequeued item:", dequeue(queue))  
+print("Queue after dequeue:", queue)     
+
+</code></pre>
+        </div>
+      </div>
+
+        <div class="card-panel p-4 rounded">
+          <h3 class="font-semibold">Binary Tree Traversals — Python</h3>
+          <pre class="mt-3 language-python"><code>
+                    
+class Node:
+    def __init__(self, key):
+        self.left = None
+        self.right = None
+        self.val = key
+
+def inorder(root):
+    if root:
+        inorder(root.left)
+        print(root.val, end=' ')
+        inorder(root.right)
+
+def preorder(root):
+    if root:
+        print(root.val, end=' ')
+        preorder(root.left)
+        preorder(root.right)
+
+def postorder(root):
+    if root:
+        postorder(root.left)
+        postorder(root.right)
+        print(root.val, end=' ')
+
+root = Node(1)
+root.left = Node(2)
+root.right = Node(3)
+
+print("Inorder traversal:")
+inorder(root)  
+print()
+
+print("Preorder traversal:")
+preorder(root)  
+print()
+
+print("Postorder traversal:")
+postorder(root)  
+print()
+
+          </code></pre>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- VISUALIZERS -->
+    <section id="visualizers" class="mb-16">
+      <h2 class="text-2xl font-bold mb-4">Interactive Visualizers (In-page)</h2>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Array visualizer -->
+        <div class="card-panel p-4 rounded">
+          <h4 class="font-semibold">Array Visualizer</h4>
+          <div class="flex items-center gap-2 mt-3">
+            <button id="arrRand" class="btn btn-sm btn-outline">Random</button>
+            <button id="arrAdd" class="btn btn-sm btn-outline">Add</button>
+            <button id="arrRem" class="btn btn-sm btn-outline">Remove</button>
+          </div>
+          <div id="arrVis" class="mt-4 flex gap-3 overflow-auto p-2"></div>
+        </div>
+
+        <!-- Stack visualizer short -->
+        <div class="card-panel p-4 rounded">
+          <h4 class="font-semibold">Stack Visualizer (demo)</h4>
+          <div class="mt-3 flex gap-2">
+            <input id="stackInput" class="form-control form-control-sm" placeholder="value" />
+            <button id="stackPush" class="btn btn-sm btn-outline">Push</button>
+            <button id="stackPop" class="btn btn-sm btn-outline">Pop</button>
+          </div>
+          <div id="stackVis" class="mt-3 flex flex-col-reverse gap-2 items-center h-44 overflow-auto p-2"></div>
+        </div>
+
+        <!-- Queue visualizer -->
+        <div class="card-panel p-4 rounded">
+          <h4 class="font-semibold">Queue Visualizer (demo)</h4>
+          <div class="mt-3 flex gap-2">
+            <input id="qInput" class="form-control form-control-sm" placeholder="value" />
+            <button id="qEn" class="btn btn-sm btn-outline">Enqueue</button>
+            <button id="qDe" class="btn btn-sm btn-outline">Dequeue</button>
+          </div>
+          <div id="qVis" class="mt-3 flex gap-3 overflow-auto p-2"></div>
+        </div>
+
+        <!-- Tree visualizer demo -->
+        <div class="card-panel p-4 rounded">
+          <h4 class="font-semibold">Tree Traversal Visual Demo</h4>
+          <div class="mt-3 flex gap-2">
+            <button id="buildTree" class="btn btn-sm btn-outline">Build Sample</button>
+            <button id="runIn" class="btn btn-sm btn-outline">Inorder</button>
+            <button id="runPre" class="btn btn-sm btn-outline">Preorder</button>
+            <button id="runPost" class="btn btn-sm btn-outline">Postorder</button>
+          </div>
+          <div id="treeVis" class="mt-3 p-3 border rounded min-h-[120px]"></div>
+          <pre id="treeTrace" class="mt-2">Trace: --</pre>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FOOTER / MEMBERS -->
+    <section class="mb-12">
+      <h3 class="text-xl font-semibold">Group Members</h3>
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-2 mt-2 text-sm text-gray-300">
+        <div class="p-2">1. Aguilar, Ben John</div><div class="p-2">2. Costales, Faith</div><div class="p-2">3. Tasani, Mikaella</div><div class="p-2">4. Dela Cruz, Jackylyn</div><div class="p-2">5. Andrada, Maui</div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center py-6 text-gray-400">© 2025 — DSA Professional Template</footer>
+
+  <script>
+    // SMALL INTERACTIVE SCRIPTS FOR VISUALIZERS
+    // ARRAY
+    const arrVis = document.getElementById('arrVis');
+    let arr = [5,12,7,20];
+    function renderArr(){ arrVis.innerHTML=''; arr.forEach(v=>{ const d=document.createElement('div'); d.className='px-4 py-2 rounded bg-white text-black font-semibold'; d.innerText=v; arrVis.appendChild(d); }); }
+    document.getElementById('arrRand').addEventListener('click', ()=>{ arr = Array.from({length:6}, ()=>Math.floor(Math.random()*90)+1); renderArr(); });
+    document.getElementById('arrAdd').addEventListener('click', ()=>{ arr.push(Math.floor(Math.random()*90)+1); renderArr(); });
+    document.getElementById('arrRem').addEventListener('click', ()=>{ arr.pop(); renderArr(); });
+    renderArr();
+
+    // STACK
+    const stackVis = document.getElementById('stackVis'); let stack=[];
+    function renderStack(){ stackVis.innerHTML=''; stack.forEach(v=>{ const d=document.createElement('div'); d.className='px-4 py-2 rounded bg-white text-black font-semibold w-full text-center'; d.innerText=v; stackVis.appendChild(d); }); }
+    document.getElementById('stackPush').addEventListener('click', ()=>{ const v=document.getElementById('stackInput').value || Math.floor(Math.random()*90)+1; stack.push(v); renderStack(); });
+    document.getElementById('stackPop').addEventListener('click', ()=>{ stack.pop(); renderStack(); });
+
+    // QUEUE
+    const qVis = document.getElementById('qVis'); let queue=[];
+    function renderQ(){ qVis.innerHTML=''; queue.forEach(v=>{ const d=document.createElement('div'); d.className='px-4 py-2 rounded bg-white text-black font-semibold'; d.innerText=v; qVis.appendChild(d); }); }
+    document.getElementById('qEn').addEventListener('click', ()=>{ const v=document.getElementById('qInput').value || Math.floor(Math.random()*90)+1; queue.push(v); renderQ(); });
+    document.getElementById('qDe').addEventListener('click', ()=>{ queue.shift(); renderQ(); });
+
+    // TREE
+    const treeVis = document.getElementById('treeVis'); const treeTrace = document.getElementById('treeTrace');
+    let tree=null;
+    function Node(v){ return {v:v,left:null,right:null}; }
+    function buildSample(){ const r=Node(1); r.left=Node(2); r.right=Node(3); r.left.left=Node(4); r.left.right=Node(5); r.right.left=Node(6); r.right.right=Node(7); tree=r; renderTree(); }
+    function renderTree(){ if(!tree){ treeVis.innerHTML='<div class="text-gray-400">No tree</div>'; return;} const levels=[]; function trav(n,l){ if(!n) return; levels[l]=levels[l]||[]; levels[l].push(n); trav(n.left,l+1); trav(n.right,l+1);} trav(tree,0); treeVis.innerHTML=''; levels.forEach(row=>{ const r=document.createElement('div'); r.className='flex gap-4 justify-center mb-3'; row.forEach(n=>{ const nd=document.createElement('div'); nd.className='node'; nd.innerText=n.v; r.appendChild(nd); }); treeVis.appendChild(r); }); }
+    function inorder(n,arr){ if(!n) return; inorder(n.left,arr); arr.push(n.v); inorder(n.right,arr); }
+    function preorder(n,arr){ if(!n) return; arr.push(n.v); preorder(n.left,arr); preorder(n.right,arr); }
+    function postorder(n,arr){ if(!n) return; postorder(n.left,arr); postorder(n.right,arr); arr.push(n.v); }
+    function animate(order){ if(!tree){ treeTrace.innerText='Trace: Build tree first'; return;} const res=[]; if(order==='in') inorder(tree,res); if(order==='pre') preorder(tree,res); if(order==='post') postorder(tree,res); const nodeEls = Array.from(treeVis.querySelectorAll('.node')); const map={}; nodeEls.forEach(el=> map[el.innerText]=el); treeTrace.innerText='Trace: '; let i=0; const intv=setInterval(()=>{ if(i>=res.length){ clearInterval(intv); return;} const val=res[i]; treeTrace.innerText += val+' '; const el=map[val]; if(el){ el.style.transform='scale(1.15)'; setTimeout(()=>el.style.transform='scale(1)',400); } i++; },600); }
+    document.getElementById('buildTree').addEventListener('click', ()=>{ buildSample(); treeTrace.innerText='Trace: built'; });
+    document.getElementById('runIn').addEventListener('click', ()=>animate('in'));
+    document.getElementById('runPre').addEventListener('click', ()=>animate('pre'));
+    document.getElementById('runPost').addEventListener('click', ()=>animate('post'));
+
+  </script>
+</body>
+</html>
